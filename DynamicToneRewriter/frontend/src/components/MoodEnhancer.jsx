@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import EnhancerModel from "./EnhancerModel"; // Import the EnhancerModel component
 import useInView from "../hooks/useInView";
+import SectionAura from "./SectionAura";
 
 const Model = ({ isHovered, isClicked }) => {
   const { scene } = useGLTF("/hug_sculpture_photoscan.glb");
@@ -37,8 +38,9 @@ const MoodEnhancer = () => {
   return (
     <div
       id="mood-enhancer"
-      className="relative w-screen h-screen bg-slate-950/55 backdrop-blur-[1px]"
+      className="relative w-screen h-screen bg-black/30 backdrop-blur-[1px]"
     >
+      <SectionAura variant="cyan" />
       {/* 3D Canvas */}
       <div ref={canvasRef} className="absolute inset-0">
         {canvasInView && (
@@ -62,7 +64,7 @@ const MoodEnhancer = () => {
           transition={{ duration: 1 }}
         >
           <h2
-            className="text-5xl font-extrabold futuristic-text cursor-pointer drop-shadow-[0_0_25px_rgba(34,211,238,0.35)]"
+            className="text-5xl font-extrabold futuristic-text-cyan cursor-pointer drop-shadow-[0_0_25px_rgba(34,211,238,0.35)]"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onClick={() => {

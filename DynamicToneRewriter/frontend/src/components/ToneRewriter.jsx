@@ -4,6 +4,7 @@ import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import TryNowComponent from "./TryNowComponent"; // New component to open in fullscreen
 import useInView from "../hooks/useInView";
+import SectionAura from "./SectionAura";
 
 const Model = () => {
   const { scene } = useGLTF("/smile.glb"); // Replace with your actual model path
@@ -23,7 +24,8 @@ const ToneRewriter = () => {
   const [canvasRef, canvasInView] = useInView();
 
   return (
-    <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between relative overflow-hidden bg-slate-950/55 backdrop-blur-[1px]">
+    <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between relative overflow-hidden bg-black/30 backdrop-blur-[1px]">
+      <SectionAura variant="amber" />
       {/* Zoom-in Effect for Try Now Component */}
       <AnimatePresence>
         {showTryNow && (
@@ -65,7 +67,7 @@ const ToneRewriter = () => {
         transition={{ duration: 1 }}
       >
         <motion.h2
-          className="text-6xl font-extrabold futuristic-text"
+          className="text-6xl font-extrabold futuristic-text-amber"
           initial={{ scale: 0.8 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.8 }}

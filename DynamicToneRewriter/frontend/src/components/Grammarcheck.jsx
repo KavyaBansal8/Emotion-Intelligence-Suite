@@ -5,6 +5,7 @@ import { OrbitControls, useGLTF, Environment, Center } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import GrammarModel from "./GrammarModel"; // Import the separate GrammarModel component
 import useInView from "../hooks/useInView";
+import SectionAura from "./SectionAura";
 
 const Model = () => {
   const { scene } = useGLTF("/voxel_alphabet.glb");
@@ -40,7 +41,8 @@ const GrammarCheck = () => {
   };
 
   return (
-    <div id="grammar-check" className="h-screen w-screen flex items-center justify-center text-white relative overflow-hidden bg-slate-950/55 backdrop-blur-[1px]">
+    <div id="grammar-check" className="h-screen w-screen flex items-center justify-center text-white relative overflow-hidden bg-black/30 backdrop-blur-[1px]">
+      <SectionAura variant="purple" />
       <AnimatePresence mode="wait">
         {!showGrammarModel ? (
           <motion.div 
@@ -54,7 +56,7 @@ const GrammarCheck = () => {
             {/* Left Section */}
             <div className="glass-panel w-1/2 flex flex-col justify-center items-start p-10 m-10 rounded-3xl space-y-6">
               <motion.h2 
-                className="futuristic-text text-5xl font-extrabold"
+                className="futuristic-text-purple text-5xl font-extrabold"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}

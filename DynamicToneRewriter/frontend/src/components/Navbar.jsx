@@ -18,6 +18,14 @@ const tabAccentColors = {
   "footer": "#2563eb"
 };
 
+const tabLabels = {
+  "tone-classifier": "Tone Classifier",
+  "tone-rewriter": "Tone Rewriter",
+  "mood-enhancer": "Mood Enhancer",
+  "grammar-check": "Grammar Check",
+  footer: "Info"
+};
+
 const Navbar = () => {
   const { openAuthModal, user, logOut } = useAuth();
   const [activeTab, setActiveTab] = useState("tone-classifier");
@@ -101,7 +109,7 @@ const Navbar = () => {
             className={`select-none cursor-pointer px-3 py-2 rounded-lg transition-all ${activeTab === tab ? "nav-tab-active bg-white text-black" : "hover:text-gray-300"}`}
             onClick={() => setActiveTab(tab)}
           >
-            {tab.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+            {tabLabels[tab] || tab.replace("-", " ").replace(/\b\w/g, (c) => c.toUpperCase())}
           </Link>
         ))}
       </div>

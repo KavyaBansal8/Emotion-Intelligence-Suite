@@ -3,6 +3,7 @@ import React, { Suspense, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import FaceModel from "../components/FaceModel";
 import ClassifierModel from "../components/ClassifierModel";
+import SectionAura from "./SectionAura";
 
 const ToneClassifier = () => {
   // const { openAuthModal } = useAuth();
@@ -19,8 +20,9 @@ const ToneClassifier = () => {
   return (
     <div
       id="tone-classifier"
-      className="h-screen w-screen flex items-center justify-center relative overflow-hidden bg-black/25 backdrop-blur-[1px]"
+      className="h-screen w-screen flex items-center justify-center relative overflow-hidden bg-black/30 backdrop-blur-[1px]"
     >
+      <SectionAura variant="red" />
       <AnimatePresence mode="wait">
         {!showClassifier ? (
           <motion.div 
@@ -41,7 +43,7 @@ const ToneClassifier = () => {
             {/* Content on the Right */}
             <div className="w-1/2 flex items-center justify-center">
               <div className="glass-panel text-center p-10 max-w-2xl rounded-3xl">
-                <h2 className="text-5xl font-extrabold mb-6 futuristic-text drop-shadow-[0_0_25px_rgba(244,63,94,0.35)]">
+                <h2 className="text-5xl font-extrabold mb-6 futuristic-text-red drop-shadow-[0_0_25px_rgba(244,63,94,0.35)]">
                   Discover Your Tone
                 </h2>
                 <p className="text-lg mb-6 text-slate-200/90">
