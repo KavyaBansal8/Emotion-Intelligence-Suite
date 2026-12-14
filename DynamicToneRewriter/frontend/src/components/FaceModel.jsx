@@ -59,7 +59,7 @@ const FloatingEmotions = () => {
 
 const FaceModel = () => {
   return (
-    <div className="w-full h-screen bg-gradient-to-b from-black to-red-900">
+    <div className="w-full h-screen bg-transparent">
       <Canvas
         camera={{ 
           position: [-0.4,10, 8],

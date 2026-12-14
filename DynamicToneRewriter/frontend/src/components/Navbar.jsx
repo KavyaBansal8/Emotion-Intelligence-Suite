@@ -21,11 +21,6 @@ const tabAccentColors = {
 const Navbar = () => {
   const { openAuthModal, user, logOut } = useAuth();
   const [activeTab, setActiveTab] = useState("tone-classifier");
-  const [theme, setTheme] = useState(tabThemes["tone-rewriter"]);
-
-  useEffect(() => {
-    setTheme(tabThemes[activeTab]);
-  }, [activeTab]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -80,13 +75,18 @@ const Navbar = () => {
   }, [activeTab]);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full text-white flex justify-between items-center px-6 py-4 shadow-lg z-50 transition-all duration-300 ${theme}`}>
+    <nav
+      className="fixed top-0 left-0 w-full text-white flex justify-between items-center px-6 py-4 z-50 border-b border-white/10 bg-black/30 backdrop-blur-xl"
+      style={{ boxShadow: `0 1px 0 ${tabAccentColors[activeTab]}55, 0 18px 50px rgba(0,0,0,0.45)` }}
+    >
       {/* Logo */}
       <div className="flex items-center space-x-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/50 bg-white/15 shadow-inner backdrop-blur-sm">
-          <span className="text-sm font-extrabold tracking-tight text-white">EIS</span>
-        </div>
-        <span className="text-xl font-bold">Emotion Intelligence Suite</span>
+        <img
+          src="/logo.png"
+          alt="Emotion Intelligence Suite"
+          className="h-10 w-10 rounded-xl object-cover border border-white/25 shadow-[0_0_22px_rgba(34,211,238,0.35)]"
+        />
+        <span className="text-xl font-bold futuristic-text tracking-wide">Emotion Intelligence Suite</span>
       </div>
 
       {/* Navigation Links */}
@@ -110,12 +110,12 @@ const Navbar = () => {
       {user ? (
         <div className="flex items-center space-x-3">
           <span className="text-sm hidden md:inline">{user.email}</span>
-          <button onClick={logOut} className="bg-white text-black px-4 py-2 rounded-2xl hover:opacity-80 transition">
+          <button onClick={logOut} className="neon-btn bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full backdrop-blur-md">
             Sign Out
           </button>
         </div>
       ) : (
-        <button onClick={openAuthModal} className="bg-white text-black px-4 py-2 rounded-2xl hover:opacity-80 transition">
+        <button onClick={openAuthModal} className="neon-btn bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full backdrop-blur-md">
           Sign In / Sign Up
         </button>
       )}

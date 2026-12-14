@@ -76,3 +76,56 @@ button:focus-visible {
   color: var(--tab-glow);
   text-shadow: 0 0 8px var(--tab-glow), 0 0 18px var(--tab-glow);
 }
+
+/* Cinematic futuristic shell */
+@keyframes auroraOne {
+  0% { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(5%, 6%, 0) scale(1.12) rotate(8deg); }
+  100% { transform: translate3d(-3%, 2%, 0) scale(0.96) rotate(-6deg); }
+}
+@keyframes auroraTwo {
+  0% { transform: translate3d(4%, 5%, 0) scale(1.05) rotate(0deg); }
+  50% { transform: translate3d(-6%, -3%, 0) scale(0.94) rotate(-10deg); }
+  100% { transform: translate3d(6%, -5%, 0) scale(1.1) rotate(7deg); }
+}
+@keyframes auroraThree {
+  0% { transform: translate3d(0%, 6%, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(-4%, -6%, 0) scale(1.15) rotate(12deg); }
+  100% { transform: translate3d(5%, 4%, 0) scale(0.98) rotate(-8deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.12; transform: scale(0.9); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.futuristic-text {
+  background: linear-gradient(90deg, #e0f2fe, #67e8f9, #a78bfa, #f472b6, #e0f2fe);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 9s linear infinite;
+}
+@keyframes gradientShift {
+  to { background-position: 220% 0; }
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+
+.neon-btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35), inset 0 0 18px rgba(255,255,255,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.neon-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.12);
+  box-shadow: 0 0 42px rgba(34, 211, 238, 0.6), inset 0 0 24px rgba(255,255,255,0.16);
+}

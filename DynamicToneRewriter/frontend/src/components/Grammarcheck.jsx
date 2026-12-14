@@ -40,7 +40,7 @@ const GrammarCheck = () => {
   };
 
   return (
-    <div id="grammar-check" className="h-screen w-screen flex items-center justify-center bg-gradient-to-r from-purple-600 to-indigo-700 text-white relative overflow-hidden">
+    <div id="grammar-check" className="h-screen w-screen flex items-center justify-center text-white relative overflow-hidden bg-slate-950/55 backdrop-blur-[1px]">
       <AnimatePresence mode="wait">
         {!showGrammarModel ? (
           <motion.div 
@@ -52,9 +52,9 @@ const GrammarCheck = () => {
             transition={{ duration: 0.5 }}
           >
             {/* Left Section */}
-            <div className="w-1/2 flex flex-col justify-center items-start p-10 space-y-6">
+            <div className="glass-panel w-1/2 flex flex-col justify-center items-start p-10 m-10 rounded-3xl space-y-6">
               <motion.h2 
-                className="text-5xl font-extrabold"
+                className="futuristic-text text-5xl font-extrabold"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
@@ -71,7 +71,7 @@ const GrammarCheck = () => {
               </motion.p>
               <motion.button 
                 onClick={handleButtonClick}
-                className="bg-white text-purple-700 px-6 py-3 rounded-full shadow-lg hover:bg-gray-200 transition text-lg font-semibold"
+                className="neon-btn bg-gradient-to-r from-purple-500 via-fuchsia-500 to-indigo-500 text-white px-6 py-3 rounded-full text-lg font-semibold"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >

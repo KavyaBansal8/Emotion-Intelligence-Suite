@@ -19,7 +19,7 @@ const ToneClassifier = () => {
   return (
     <div
       id="tone-classifier"
-      className="h-screen w-screen flex items-center justify-center bg-gradient-to-b from-black to-red-900 relative overflow-hidden"
+      className="h-screen w-screen flex items-center justify-center relative overflow-hidden bg-black/25 backdrop-blur-[1px]"
     >
       <AnimatePresence mode="wait">
         {!showClassifier ? (
@@ -40,16 +40,16 @@ const ToneClassifier = () => {
 
             {/* Content on the Right */}
             <div className="w-1/2 flex items-center justify-center">
-              <div className="text-red-100 text-center p-10 max-w-2xl backdrop-blur-md bg-red-800/30 rounded-xl shadow-xl border border-red-600/50">
-                <h2 className="text-5xl font-extrabold mb-6 drop-shadow-lg text-red-300">
+              <div className="glass-panel text-center p-10 max-w-2xl rounded-3xl">
+                <h2 className="text-5xl font-extrabold mb-6 futuristic-text drop-shadow-[0_0_25px_rgba(244,63,94,0.35)]">
                   Discover Your Tone
                 </h2>
-                <p className="text-lg mb-6 opacity-90 text-red-200">
+                <p className="text-lg mb-6 text-slate-200/90">
                   Analyze and classify your writing tone with advanced AI. Understand your
                   emotions and improve communication effortlessly.
                 </p>
                 <motion.button
-                  className="bg-red-600 text-white px-8 py-3 rounded-full shadow-lg text-lg font-semibold hover:bg-red-700 transition relative overflow-hidden"
+                  className="neon-btn bg-gradient-to-r from-red-500 via-rose-500 to-orange-400 text-white px-8 py-3 rounded-full text-lg font-semibold"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   onClick={handleButtonClick}

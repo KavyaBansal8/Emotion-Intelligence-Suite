@@ -9,11 +9,13 @@ import MoodEnhancer from "./components/MoodEnhancer";
 import GrammarCheck from "./components/Grammarcheck";
 import Footer from "./components/Footer";
 import Bubble from "./components/Bubble";
+import CinematicBackground from "./components/CinematicBackground";
 
 
 const App = () => {
   return (
     <AuthProvider>
+      <CinematicBackground />
       <Bubble/>
       <Navbar />
       <AuthModal />

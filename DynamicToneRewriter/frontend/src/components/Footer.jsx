@@ -7,7 +7,7 @@ const Footer = () => {
   };
 
   return (
-    <footer id="footer" className="w-full bg-blue-900 text-blue-300">
+    <footer id="footer" className="w-full bg-black/60 text-slate-300 backdrop-blur-xl border-t border-white/10">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center">
         <p className="text-sm">
@@ -28,7 +28,7 @@ const Footer = () => {
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 bg-black p-2 rounded-full hover:bg-gray-900 transition-colors"
+        className="fixed bottom-8 right-8 neon-btn bg-white/10 border border-white/20 p-2 rounded-full backdrop-blur-md"
         aria-label="Scroll to top"
       >
         <ArrowUpCircle className="w-6 h-6 text-white" />

@@ -13,8 +13,8 @@ import {
 function AnalysisReceiver({ transcribedText, predictedEmotion }) {
   // This component can do whatever you need with the data
   return (
-    <div className="analysis-receiver p-4 bg-red-700 rounded-lg mt-4">
-      <h3 className="text-xl font-bold text-white mb-2">Analysis Data</h3>
+    <div className="glass-panel p-4 rounded-2xl mt-4">
+      <h3 className="text-xl font-bold text-white mb-2 futuristic-text">Analysis Data</h3>
       <div className="mb-2">
         <span className="text-amber-300 font-semibold">Transcribed Text:</span> 
         <span className="text-white ml-2">{transcribedText || "No transcription available"}</span>
@@ -31,24 +31,24 @@ function AnalysisReceiver({ transcribedText, predictedEmotion }) {
 function ChoiceModal({ onClose, onUpload, onRecord }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-      <div className="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center">
-        <h2 className="text-xl font-bold mb-6 text-gray-800">Choose Input Method</h2>
+      <div className="glass-panel p-8 rounded-3xl flex flex-col items-center">
+        <h2 className="text-xl font-bold mb-6 futuristic-text">Choose Input Method</h2>
         <div className="flex gap-6">
           <button
-            className="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 transition"
+            className="neon-btn bg-gradient-to-r from-red-500 to-rose-500 text-white px-6 py-2 rounded-full"
             onClick={() => { onUpload(); onClose(); }}
           >
             Upload Audio
           </button>
           <button
-            className="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 transition"
+            className="neon-btn bg-gradient-to-r from-red-500 to-rose-500 text-white px-6 py-2 rounded-full"
             onClick={() => { onRecord(); onClose(); }}
           >
             Record Live
           </button>
         </div>
         <button
-          className="mt-6 text-gray-500 hover:text-gray-800"
+          className="mt-6 text-slate-400 hover:text-white"
           onClick={onClose}
         >
           Cancel
@@ -368,7 +368,7 @@ export default function ClassifierModel({ onClose }) {
   `;
 
   return (
-    <div className="w-screen h-screen flex items-center justify-center bg-gradient-to-b from-red-900 to-red-800 relative">
+    <div className="w-screen h-screen flex items-center justify-center bg-slate-950/70 backdrop-blur-md relative">
       <style>{scrollbarStyles}</style>
       
       {/* Hidden file input for audio uploads */}
@@ -392,7 +392,7 @@ export default function ClassifierModel({ onClose }) {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-20 right-5 bg-red-500 hover:bg-red-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
+        className="neon-btn absolute top-20 right-5 bg-red-500/80 hover:bg-red-600 text-white px-3 py-2 rounded-full border border-red-300/30 transition z-10"
       >
         ✕
       </button>
@@ -429,7 +429,7 @@ export default function ClassifierModel({ onClose }) {
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="absolute right-10 top-30 transform -translate-y-1/2 w-1/3 max-h-[400px] overflow-hidden overflow-y-auto rounded-xl shadow-xl p-6 bg-red-900 text-white break-words themed-scrollbar"
+          className="absolute right-10 top-30 transform -translate-y-1/2 w-1/3 max-h-[400px] overflow-hidden overflow-y-auto rounded-2xl shadow-2xl p-6 glass-panel border border-red-400/20 text-white break-words themed-scrollbar"
         >
           <AnalysisParagraph summary={resultText} />
           

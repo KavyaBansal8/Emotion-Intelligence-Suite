@@ -299,7 +299,7 @@ export default function EnhancerModel({ onClose }) {
   `;
 
   return (
-    <div className="w-screen h-screen flex items-center justify-center bg-gradient-to-b from-cyan-900 to-cyan-800 relative">
+    <div className="w-screen h-screen flex items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
       <style>{scrollbarStyles}</style>
       {/* Close button */}
       <button

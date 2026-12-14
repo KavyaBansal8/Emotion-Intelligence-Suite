@@ -37,7 +37,7 @@ const MoodEnhancer = () => {
   return (
     <div
       id="mood-enhancer"
-      className="relative w-screen h-screen bg-gradient-to-b from-cyan-100 to-white"
+      className="relative w-screen h-screen bg-slate-950/55 backdrop-blur-[1px]"
     >
       {/* 3D Canvas */}
       <div ref={canvasRef} className="absolute inset-0">
@@ -62,7 +62,7 @@ const MoodEnhancer = () => {
           transition={{ duration: 1 }}
         >
           <h2
-            className="text-5xl font-extrabold text-cyan-700 cursor-pointer"
+            className="text-5xl font-extrabold futuristic-text cursor-pointer drop-shadow-[0_0_25px_rgba(34,211,238,0.35)]"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onClick={() => {
@@ -72,10 +72,10 @@ const MoodEnhancer = () => {
           >
             Mood Enhancer
           </h2>
-          <p className="text-lg text-gray-600">I've got you!</p>
+          <p className="text-lg text-slate-200/90">I've got you!</p>
           <button
             onClick={() => setIsFullScreen(true)}
-            className="bg-cyan-600 text-white px-6 py-3 rounded-full text-lg font-bold shadow-lg hover:bg-cyan-500 transition transform hover:scale-105"
+            className="neon-btn bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-full text-lg font-bold"
           >
             I've got you!!
           </button>

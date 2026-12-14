@@ -85,30 +85,30 @@ function GrammarResults({ correctedText, audioUrl, onAudioPlay, onAudioPause, on
 function ChoiceModal({ onClose, onUpload, onRecord, onTextInput }) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-      <div className="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center">
-        <h2 className="text-xl font-bold mb-6 text-gray-800">Choose Input Method</h2>
+      <div className="glass-panel p-8 rounded-3xl flex flex-col items-center">
+        <h2 className="text-xl font-bold mb-6 futuristic-text">Choose Input Method</h2>
         <div className="flex gap-4 flex-wrap justify-center">
           <button
-            className="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition"
+            className="neon-btn bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white px-6 py-2 rounded-full"
             onClick={() => { onTextInput(); onClose(); }}
           >
             Text Input
           </button>
           <button
-            className="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition"
+            className="neon-btn bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white px-6 py-2 rounded-full"
             onClick={() => { onUpload(); onClose(); }}
           >
             Upload Audio
           </button>
           <button
-            className="bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition"
+            className="neon-btn bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white px-6 py-2 rounded-full"
             onClick={() => { onRecord(); onClose(); }}
           >
             Record Live
           </button>
         </div>
         <button
-          className="mt-6 text-gray-500 hover:text-gray-800"
+          className="mt-6 text-slate-400 hover:text-white"
           onClick={onClose}
         >
           Cancel
@@ -463,7 +463,7 @@ export default function GrammarModel({ onClose }) {
   `;
 
   return (
-    <div className="w-screen h-screen mt-10 flex flex-col items-center justify-center bg-gradient-to-b from-purple-900 to-purple-800 relative">
+    <div className="w-screen h-screen mt-10 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
       <style>{scrollbarStyles}</style>
       
       {/* Header */}

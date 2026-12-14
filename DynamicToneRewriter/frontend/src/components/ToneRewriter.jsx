@@ -23,7 +23,7 @@ const ToneRewriter = () => {
   const [canvasRef, canvasInView] = useInView();
 
   return (
-    <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between bg-gradient-to-r from-yellow-200 to-pink-200 relative overflow-hidden">
+    <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between relative overflow-hidden bg-slate-950/55 backdrop-blur-[1px]">
       {/* Zoom-in Effect for Try Now Component */}
       <AnimatePresence>
         {showTryNow && (
@@ -65,22 +65,22 @@ const ToneRewriter = () => {
         transition={{ duration: 1 }}
       >
         <motion.h2
-          className="text-6xl font-extrabold text-yellow-800"
+          className="text-6xl font-extrabold futuristic-text"
           initial={{ scale: 0.8 }}
           animate={{ scale: 1 }}
           transition={{ duration: 0.8 }}
           style={{
-            textShadow: "2px 2px 10px rgba(0, 0, 0, 0.3)",
+            textShadow: "0 0 30px rgba(250,204,21,0.35)",
           }}
         >
           Tone Rewriter
         </motion.h2>
-        <p className="text-lg text-black mt-4">
+        <p className="text-lg text-slate-200/90 mt-4">
           Learn the art of expressing your thoughts.
         </p>
         <button
           onClick={() => setShowTryNow(true)}
-          className="mt-6 bg-yellow-500 text-white px-6 py-3 rounded-full shadow-lg hover:bg-red-900 transition text-lg"
+          className="neon-btn mt-6 bg-gradient-to-r from-yellow-400 to-amber-500 text-black px-6 py-3 rounded-full text-lg font-bold"
         >
           Try Now
         </button>
