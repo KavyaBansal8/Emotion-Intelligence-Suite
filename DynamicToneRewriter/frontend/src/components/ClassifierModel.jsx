@@ -224,8 +224,14 @@ export default function ClassifierModel({ onClose }) {
     setPredictedEmotion(null);
 
     try {
+      let processedFile = file;
+      try {
+        processedFile = await audioBlobToWav(file);
+      } catch (conversionError) {
+        console.warn("Could not convert upload to WAV, sending original:", conversionError);
+      }
       const analysisText =
-        (await analyzeEmotionAudio(file, "/analyze_audio_1")) ||
+        (await analyzeEmotionAudio(processedFile, "/analyze_audio_1")) ||
         "No analysis results available.";
       setResultText(analysisText);
       
