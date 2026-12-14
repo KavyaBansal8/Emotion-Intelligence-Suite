@@ -80,22 +80,52 @@ export async function audioBlobToWav(blob) {
   const audioContext = new AudioContextConstructor();
   try {
     const arrayBuffer = await blob.arrayBuffer();
-    const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-    return audioBufferToWav(audioBuffer);
+    const decoded = await audioContext.decodeAudioData(arrayBuffer);
+
+    let outputBuffer = decoded;
+    const OfflineAudioContextConstructor =
+      window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (OfflineAudioContextConstructor && decoded.duration > 0) {
+      try {
+        const targetSampleRate = 16000;
+        const offlineContext = new OfflineAudioContextConstructor(
+          1,
+          Math.max(1, Math.ceil(decoded.duration * targetSampleRate)),
+          targetSampleRate
+        );
+        const source = offlineContext.createBufferSource();
+        source.buffer = decoded;
+        source.connect(offlineContext.destination);
+        source.start();
+        outputBuffer = await offlineContext.startRendering();
+      } catch (resampleError) {
+        console.warn("Could not resample recording to 16 kHz WAV:", resampleError);
+      }
+    }
+
+    return audioBufferToWav(outputBuffer);
   } finally {
     await audioContext.close?.();
   }
 }
 
-export async function analyzeEmotionAudio(audio, fallbackApiName = "/analyze_audio") {
-  const client = await getEmotionClassifierClient();
-
+export async function analyzeEmotionAudio(audio, fallbackApiName = "/analyze_audio", retried = false) {
   try {
-    const result = await client.predict(FAST_ENDPOINT, { audio_path: audio });
-    return result.data?.[0];
+    const client = await getEmotionClassifierClient();
+
+    try {
+      const result = await client.predict(FAST_ENDPOINT, { audio_path: audio });
+      return result.data?.[0];
+    } catch (error) {
+      console.warn(`Fast emotion endpoint failed, falling back to ${fallbackApiName}:`, error?.message || error);
+      const result = await client.predict(fallbackApiName, { audio_path: audio });
+      return result.data?.[0];
+    }
   } catch (error) {
-    console.warn(`Fast emotion endpoint failed, falling back to ${fallbackApiName}:`, error?.message || error);
-    const result = await client.predict(fallbackApiName, { audio_path: audio });
-    return result.data?.[0];
+    if (!retried) {
+      clientPromise = null;
+      return analyzeEmotionAudio(audio, fallbackApiName, true);
+    }
+    throw error;
   }
 }
