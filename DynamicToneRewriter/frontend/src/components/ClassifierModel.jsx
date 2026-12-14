@@ -287,6 +287,9 @@ export default function ClassifierModel({ onClose }) {
           let audioBlob = new Blob(audioChunksRef.current, {
             type: mediaRecorderRef.current?.mimeType || "audio/webm",
           });
+          if (!audioBlob.size) {
+            throw new Error("No audio was recorded. Please try again.");
+          }
           try {
             audioBlob = await audioBlobToWav(audioBlob);
           } catch (conversionError) {
@@ -309,7 +312,8 @@ export default function ClassifierModel({ onClose }) {
           setShowText(true);
         } catch (err) {
           console.error("Error analyzing recording:", err);
-          setResultText("Error analyzing your speech. Please try again.");
+          const message = err?.message || String(err);
+          setResultText(`Error analyzing your speech: ${message}`);
           setShowText(true);
         } finally {
           setIsProcessing(false);

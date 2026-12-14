@@ -87,16 +87,6 @@ export async function audioBlobToWav(blob) {
   }
 }
 
-function isMissingEndpointError(error) {
-  const message = String(error?.message || error || "").toLowerCase();
-  return (
-    message.includes("predict_audio_fast") ||
-    message.includes("not found") ||
-    message.includes("404") ||
-    message.includes("unknown endpoint")
-  );
-}
-
 export async function analyzeEmotionAudio(audio, fallbackApiName = "/analyze_audio") {
   const client = await getEmotionClassifierClient();
 
@@ -104,10 +94,7 @@ export async function analyzeEmotionAudio(audio, fallbackApiName = "/analyze_aud
     const result = await client.predict(FAST_ENDPOINT, { audio_path: audio });
     return result.data?.[0];
   } catch (error) {
-    if (!isMissingEndpointError(error)) {
-      throw error;
-    }
-
+    console.warn(`Fast emotion endpoint failed, falling back to ${fallbackApiName}:`, error?.message || error);
     const result = await client.predict(fallbackApiName, { audio_path: audio });
     return result.data?.[0];
   }
