@@ -113,7 +113,7 @@ async function uploadAudio(blob) {
   const response = await fetch(`${baseUrl}${API_PREFIX}/upload`, {
     method: "POST",
     body: formData,
-    credentials: "include",
+    credentials: "omit",
   });
   if (!response.ok) {
     throw new Error(`Upload failed: HTTP ${response.status}`);
@@ -134,7 +134,7 @@ async function callClassifierApi(endpoint, data) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ data }),
-    credentials: "include",
+    credentials: "omit",
   });
   if (!callResponse.ok) {
     throw new Error(`Call failed: HTTP ${callResponse.status}`);
@@ -146,7 +146,7 @@ async function callClassifierApi(endpoint, data) {
 
   const streamResponse = await fetch(`${callUrl}/${eventId}`, {
     headers: { Accept: "text/event-stream" },
-    credentials: "include",
+    credentials: "omit",
   });
   if (!streamResponse.ok || !streamResponse.body) {
     throw new Error(`Stream failed: HTTP ${streamResponse.status}`);
