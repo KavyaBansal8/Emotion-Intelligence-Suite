@@ -241,7 +241,8 @@ export default function ClassifierModel({ onClose }) {
       setShowText(true);
     } catch (err) {
       console.error("Error analyzing audio:", err);
-      setResultText("Error analyzing audio. Please try again.");
+      const message = err?.message || String(err);
+      setResultText(`Error analyzing audio: ${message}`);
       setShowText(true);
     } finally {
       setIsProcessing(false);
