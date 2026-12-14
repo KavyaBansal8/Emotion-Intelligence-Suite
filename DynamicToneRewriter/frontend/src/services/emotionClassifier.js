@@ -5,6 +5,23 @@ const CLASSIFIER_SPACE =
   "https://kavyabansal-emotionclassifier.hf.space";
 const FAST_ENDPOINT = "/predict_audio_fast";
 
+function getClassifierBaseUrl() {
+  if (/^https?:\/\//.test(CLASSIFIER_SPACE)) {
+    return CLASSIFIER_SPACE.replace(/\/+$/, "");
+  }
+  const [author, space] = CLASSIFIER_SPACE.split("/");
+  return `https://${author.toLowerCase()}-${space.toLowerCase()}.hf.space`;
+}
+
+async function diagnoseClassifierConnection() {
+  try {
+    const response = await fetch(`${getClassifierBaseUrl()}/config`, { mode: "cors" });
+    return ` [config ${response.status}]`;
+  } catch (error) {
+    return ` [config failed: ${error?.message || error}]`;
+  }
+}
+
 let clientPromise = null;
 
 export function getEmotionClassifierClient() {
@@ -127,6 +144,9 @@ export async function analyzeEmotionAudio(audio, fallbackApiName = "/analyze_aud
       clientPromise = null;
       return analyzeEmotionAudio(audio, fallbackApiName, true);
     }
-    throw error;
+    const diagnostic = await diagnoseClassifierConnection();
+    const wrapped = new Error(`${error?.message || error}${diagnostic}`);
+    wrapped.cause = error;
+    throw wrapped;
   }
 }
