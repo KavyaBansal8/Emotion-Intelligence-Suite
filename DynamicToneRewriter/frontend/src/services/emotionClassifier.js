@@ -1,7 +1,8 @@
 import { Client } from "@gradio/client";
 
 const CLASSIFIER_SPACE =
-  import.meta.env.VITE_EMOTION_CLASSIFIER_SPACE || "KavyaBansal/EmotionClassifier";
+  import.meta.env.VITE_EMOTION_CLASSIFIER_SPACE ||
+  "https://kavyabansal-emotionclassifier.hf.space";
 const FAST_ENDPOINT = "/predict_audio_fast";
 
 let clientPromise = null;
