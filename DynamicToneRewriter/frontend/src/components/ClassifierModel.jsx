@@ -1,9 +1,12 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { Client } from "@gradio/client";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+import {
+  analyzeEmotionAudio,
+  warmupEmotionClassifier,
+} from "../services/emotionClassifier";
 
 // Added a new component to receive the analysis data
 function AnalysisReceiver({ transcribedText, predictedEmotion }) {
@@ -189,6 +192,10 @@ export default function ClassifierModel({ onClose }) {
   const audioChunksRef = useRef([]);
   const fileInputRef = useRef(null);
 
+  useEffect(() => {
+    warmupEmotionClassifier();
+  }, []);
+
   // Ball click handler - show choice modal
   const handleBallClick = () => {
     if (!isRecording && !isProcessing) {
@@ -216,12 +223,9 @@ export default function ClassifierModel({ onClose }) {
     setPredictedEmotion(null);
 
     try {
-      const client = await Client.connect("KavyaBansal/EmotionClassifier");
-      const result = await client.predict("/analyze_audio_1", {
-        audio_path: file,
-      });
-      
-      const analysisText = result.data[0] || "No analysis results available.";
+      const analysisText =
+        (await analyzeEmotionAudio(file, "/analyze_audio_1")) ||
+        "No analysis results available.";
       setResultText(analysisText);
       
       // Extract and set transcription and emotion
@@ -257,7 +261,13 @@ export default function ClassifierModel({ onClose }) {
     setPredictedEmotion(null);
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+        },
+      });
       mediaRecorderRef.current = new window.MediaRecorder(stream);
       audioChunksRef.current = [];
 
@@ -273,13 +283,12 @@ export default function ClassifierModel({ onClose }) {
         setIsRecording(false);
         
         try {
-          const audioBlob = new Blob(audioChunksRef.current, { type: "audio/wav" });
-          const client = await Client.connect("KavyaBansal/EmotionClassifier");
-          const result = await client.predict("/analyze_audio", {
-            audio_path: audioBlob,
+          const audioBlob = new Blob(audioChunksRef.current, {
+            type: mediaRecorderRef.current?.mimeType || "audio/webm",
           });
-          
-          const analysisText = result.data[0] || "No analysis results available.";
+          const analysisText =
+            (await analyzeEmotionAudio(audioBlob, "/analyze_audio")) ||
+            "No analysis results available.";
           setResultText(analysisText);
           
           // Extract and set transcription and emotion

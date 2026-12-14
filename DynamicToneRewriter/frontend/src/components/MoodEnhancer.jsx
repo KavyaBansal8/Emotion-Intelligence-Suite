@@ -4,6 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import EnhancerModel from "./EnhancerModel"; // Import the EnhancerModel component
+import useInView from "../hooks/useInView";
 
 const Model = ({ isHovered, isClicked }) => {
   const { scene } = useGLTF("/hug_sculpture_photoscan.glb");
@@ -27,6 +28,7 @@ const MoodEnhancer = () => {
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
+  const [canvasRef, canvasInView] = useInView();
 
   const handleCloseFullScreen = () => {
     setIsFullScreen(false);
@@ -38,15 +40,17 @@ const MoodEnhancer = () => {
       className="relative w-screen h-screen bg-gradient-to-b from-cyan-100 to-white"
     >
       {/* 3D Canvas */}
-      <div className="absolute inset-0">
-        <Canvas camera={{ position: [-3, 2, 12], fov: 90 }}>
-          <ambientLight intensity={1} />
-          <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
-          <Model isHovered={isHovered} isClicked={isClicked} />
-          <EffectComposer>
-            <Bloom luminanceThreshold={0.5} luminanceSmoothing={0.3} intensity={1.5} />
-          </EffectComposer>
-        </Canvas>
+      <div ref={canvasRef} className="absolute inset-0">
+        {canvasInView && (
+          <Canvas camera={{ position: [-3, 2, 12], fov: 90 }}>
+            <ambientLight intensity={1} />
+            <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
+            <Model isHovered={isHovered} isClicked={isClicked} />
+            <EffectComposer>
+              <Bloom luminanceThreshold={0.5} luminanceSmoothing={0.3} intensity={1.5} />
+            </EffectComposer>
+          </Canvas>
+        )}
       </div>
 
       {/* Centered Text Container */}

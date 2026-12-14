@@ -2,8 +2,10 @@ import React, { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { Client } from "@gradio/client";
+import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+
+const TONE_REWRITER_SPACE = "KavyaBansal/ToneRewriter";
 
 // Ball component that animates when recording
 function VisualizerBall({ onBallClick, animationState }) {
@@ -85,6 +87,10 @@ export default function ToneRewriterApp({ onClose }) {
   // State for audio playback
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const responseAudioRef = useRef(null);
+
+  useEffect(() => {
+    warmupGradioSpace(TONE_REWRITER_SPACE);
+  }, []);
 
   // Setup audio recording
   useEffect(() => {
@@ -183,7 +189,9 @@ export default function ToneRewriterApp({ onClose }) {
       mediaRecorderRef.current.stop();
       
       mediaRecorderRef.current.onstop = async () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' });
+        const audioBlob = new Blob(audioChunksRef.current, {
+          type: mediaRecorderRef.current?.mimeType || "audio/webm",
+        });
         setAudioBlob(audioBlob);
         setPreviousStyle(selectedStyle); // Store the current style
         setIsProcessing(true);
@@ -261,8 +269,7 @@ export default function ToneRewriterApp({ onClose }) {
         console.log("Note: File is not in WAV format. Processing as-is.");
       }
       
-      const client = await Client.connect("KavyaBansal/ToneRewriter");
-      const result = await client.predict("/process_audio_wrapper", {
+      const result = await predictGradio(TONE_REWRITER_SPACE, "/process_audio_wrapper", {
         audio_path: processableBlob,
         style: selectedStyle,
       });

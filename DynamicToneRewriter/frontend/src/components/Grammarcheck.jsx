@@ -4,6 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Environment, Center } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import GrammarModel from "./GrammarModel"; // Import the separate GrammarModel component
+import useInView from "../hooks/useInView";
 
 const Model = () => {
   const { scene } = useGLTF("/voxel_alphabet.glb");
@@ -28,6 +29,7 @@ const Model = () => {
 
 const GrammarCheck = () => {
   const [showGrammarModel, setShowGrammarModel] = useState(false);
+  const [canvasRef, canvasInView] = useInView();
 
   const handleButtonClick = () => {
     setShowGrammarModel(true);
@@ -78,38 +80,40 @@ const GrammarCheck = () => {
             </div>
 
             {/* Right Section - 3D Model */}
-            <div className="w-1/2 h-full flex items-center justify-center">
-              <Suspense fallback={null}>
-                <Canvas
-                  shadows
-                  camera={{ position: [6, 6, 6], fov: 50 }}
-                  gl={{
-                    antialias: true,
-                    outputColorSpace: THREE.SRGBColorSpace,
-                    toneMapping: THREE.ACESFilmicToneMapping,
-                    toneMappingExposure: 1.0
-                  }}
-                >
-                  {/* Lighting */}
-                  <ambientLight intensity={1.5} />
-                  <directionalLight position={[5, 5, 5]} intensity={2} castShadow />
-                  <directionalLight position={[-5, 5, -5]} intensity={1.5} />
-                  <directionalLight position={[0, 5, -5]} intensity={1} />
-                  <hemisphereLight args={[0xffffff, 0x444444]} intensity={1} />
-                  {/* Gives the model's material reflections/highlights to render by - without
-                      this, PBR materials read as flat and dark under direct lights alone */}
-                  <Environment preset="studio" />
+            <div ref={canvasRef} className="w-1/2 h-full flex items-center justify-center">
+              {canvasInView && (
+                <Suspense fallback={null}>
+                  <Canvas
+                    shadows
+                    camera={{ position: [6, 6, 6], fov: 50 }}
+                    gl={{
+                      antialias: true,
+                      outputColorSpace: THREE.SRGBColorSpace,
+                      toneMapping: THREE.ACESFilmicToneMapping,
+                      toneMappingExposure: 1.0
+                    }}
+                  >
+                    {/* Lighting */}
+                    <ambientLight intensity={1.5} />
+                    <directionalLight position={[5, 5, 5]} intensity={2} castShadow />
+                    <directionalLight position={[-5, 5, -5]} intensity={1.5} />
+                    <directionalLight position={[0, 5, -5]} intensity={1} />
+                    <hemisphereLight args={[0xffffff, 0x444444]} intensity={1} />
+                    {/* Gives the model's material reflections/highlights to render by - without
+                        this, PBR materials read as flat and dark under direct lights alone */}
+                    <Environment preset="studio" />
 
-                  <Model />
-                  <OrbitControls 
-                    autoRotate 
-                    autoRotateSpeed={1} 
-                    enableZoom={false}
-                    minPolarAngle={Math.PI / 3}
-                    maxPolarAngle={Math.PI / 1.5}
-                  />
-                </Canvas>
-              </Suspense>
+                    <Model />
+                    <OrbitControls
+                      autoRotate
+                      autoRotateSpeed={1}
+                      enableZoom={false}
+                      minPolarAngle={Math.PI / 3}
+                      maxPolarAngle={Math.PI / 1.5}
+                    />
+                  </Canvas>
+                </Suspense>
+              )}
             </div>
           </motion.div>
         ) : (

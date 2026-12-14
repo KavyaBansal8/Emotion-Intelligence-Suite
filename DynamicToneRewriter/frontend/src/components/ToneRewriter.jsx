@@ -3,6 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment, useGLTF } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import TryNowComponent from "./TryNowComponent"; // New component to open in fullscreen
+import useInView from "../hooks/useInView";
 
 const Model = () => {
   const { scene } = useGLTF("/smile.glb"); // Replace with your actual model path
@@ -19,6 +20,7 @@ const Model = () => {
 
 const ToneRewriter = () => {
   const [showTryNow, setShowTryNow] = useState(false);
+  const [canvasRef, canvasInView] = useInView();
 
   return (
     <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between bg-gradient-to-r from-yellow-200 to-pink-200 relative overflow-hidden">
@@ -85,13 +87,15 @@ const ToneRewriter = () => {
       </motion.div>
 
       {/* Right Section - 3D Model */}
-      <div className="w-1/2 h-full flex justify-center items-center relative z-10">
-        <Canvas camera={{ position: [7, 5, 3] }}>
-          <ambientLight intensity={0.5} />
-          <Environment preset="sunset" />
-          <OrbitControls enableZoom={false} />
-          <Model />
-        </Canvas>
+      <div ref={canvasRef} className="w-1/2 h-full flex justify-center items-center relative z-10">
+        {canvasInView && (
+          <Canvas camera={{ position: [7, 5, 3] }}>
+            <ambientLight intensity={0.5} />
+            <Environment preset="sunset" />
+            <OrbitControls enableZoom={false} />
+            <Model />
+          </Canvas>
+        )}
       </div>
     </div>
   );

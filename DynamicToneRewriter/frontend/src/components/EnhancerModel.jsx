@@ -2,8 +2,10 @@ import React, { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
-import { Client } from "@gradio/client";
+import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+
+const MOOD_ENHANCER_SPACE = "KavyaBansal/MoodEnhancer";
 
 function VisualizerBall({ onBallClick, isProcessing }) {
   const mesh = useRef();
@@ -78,7 +80,9 @@ export default function EnhancerModel({ onClose }) {
         };
         
         recorder.onstop = async () => {
-          const audioBlob = new Blob(audioChunks.current, { type: 'audio/wav' });
+          const audioBlob = new Blob(audioChunks.current, {
+            type: recorder.mimeType || "audio/webm",
+          });
           setAudioBlob(audioBlob);
           audioChunks.current = [];
           
@@ -94,6 +98,10 @@ export default function EnhancerModel({ onClose }) {
     }
     
     setupRecorder();
+  }, []);
+
+  useEffect(() => {
+    warmupGradioSpace(MOOD_ENHANCER_SPACE);
   }, []);
 
   // Audio event handlers - new functions to handle audio playback
@@ -157,9 +165,8 @@ export default function EnhancerModel({ onClose }) {
     try {
       setStatusText("Processing your text...");
       setIsProcessing(true);
-      const client = await Client.connect("KavyaBansal/MoodEnhancer");
-      const result = await client.predict("/text_interface", { 
-        text: text 
+      const result = await predictGradio(MOOD_ENHANCER_SPACE, "/text_interface", {
+        text: text
       });
       
       // Process the audio to get a playable URL
@@ -187,9 +194,8 @@ export default function EnhancerModel({ onClose }) {
     try {
       setStatusText("Processing your audio...");
       setIsProcessing(true);
-      const client = await Client.connect("KavyaBansal/MoodEnhancer");
-      const result = await client.predict("/audio_interface", { 
-        audio: audioBlob 
+      const result = await predictGradio(MOOD_ENHANCER_SPACE, "/audio_interface", {
+        audio: audioBlob
       });
       
       setTranscribedText(result.data[0]);

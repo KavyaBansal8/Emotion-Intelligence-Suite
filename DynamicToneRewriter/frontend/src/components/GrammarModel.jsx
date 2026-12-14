@@ -2,8 +2,10 @@ import React, { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { Client } from "@gradio/client";
+import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+
+const GRAMMAR_SPACE = "KavyaBansal/GrammarCheck";
 
 // Text Input Component
 function TextInputBox({ onSubmit, transcribedText }) {
@@ -204,6 +206,10 @@ export default function GrammarModel({ onClose }) {
   const audioChunksRef = useRef([]);
   const fileInputRef = useRef(null);
 
+  useEffect(() => {
+    warmupGradioSpace(GRAMMAR_SPACE);
+  }, []);
+
   // Audio event handlers
   const handleAudioPlay = () => {
     setIsAudioPlaying(true);
@@ -286,8 +292,7 @@ export default function GrammarModel({ onClose }) {
     setIsOutputActive(true);
     
     try {
-      const client = await Client.connect("KavyaBansal/GrammarCheck");
-      const result = await client.predict("/process_text_input", {
+      const result = await predictGradio(GRAMMAR_SPACE, "/process_text_input", {
         text: text,
       });
       
@@ -327,8 +332,7 @@ export default function GrammarModel({ onClose }) {
     setTranscribedText(null);
 
     try {
-      const client = await Client.connect("KavyaBansal/GrammarCheck");
-      const result = await client.predict("/process_audio_input", {
+      const result = await predictGradio(GRAMMAR_SPACE, "/process_audio_input", {
         audio_file: file,
       });
       
@@ -387,9 +391,10 @@ export default function GrammarModel({ onClose }) {
         setIsRecording(false);
         
         try {
-          const audioBlob = new Blob(audioChunksRef.current, { type: "audio/wav" });
-          const client = await Client.connect("KavyaBansal/GrammarCheck");
-          const result = await client.predict("/process_audio_input", {
+          const audioBlob = new Blob(audioChunksRef.current, {
+            type: mediaRecorderRef.current?.mimeType || "audio/webm",
+          });
+          const result = await predictGradio(GRAMMAR_SPACE, "/process_audio_input", {
             audio_file: audioBlob,
           });
           
