@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import GrammarModel from "./GrammarModel"; // Import the separate GrammarModel component
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
+import { useAuth } from "../AuthContext";
 
 const Model = () => {
   const { scene } = useGLTF("/voxel_alphabet.glb");
@@ -29,10 +30,15 @@ const Model = () => {
 };
 
 const GrammarCheck = () => {
+  const { tryUseFeature, openAuthModal } = useAuth();
   const [showGrammarModel, setShowGrammarModel] = useState(false);
   const [canvasRef, canvasInView] = useInView();
 
   const handleButtonClick = () => {
+    if (!tryUseFeature()) {
+      openAuthModal();
+      return;
+    }
     setShowGrammarModel(true);
   };
 

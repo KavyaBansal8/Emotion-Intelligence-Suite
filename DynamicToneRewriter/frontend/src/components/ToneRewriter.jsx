@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import TryNowComponent from "./TryNowComponent"; // New component to open in fullscreen
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
+import { useAuth } from "../AuthContext";
 
 const Model = () => {
   const { scene } = useGLTF("/smile.glb"); // Replace with your actual model path
@@ -20,8 +21,17 @@ const Model = () => {
 };
 
 const ToneRewriter = () => {
+  const { tryUseFeature, openAuthModal } = useAuth();
   const [showTryNow, setShowTryNow] = useState(false);
   const [canvasRef, canvasInView] = useInView();
+
+  const handleTryNow = () => {
+    if (!tryUseFeature()) {
+      openAuthModal();
+      return;
+    }
+    setShowTryNow(true);
+  };
 
   return (
     <div id="tone-rewriter" className="h-screen w-screen flex items-center justify-between relative overflow-hidden bg-black/30 backdrop-blur-[1px]">
@@ -81,7 +91,7 @@ const ToneRewriter = () => {
           Learn the art of expressing your thoughts.
         </p>
         <button
-          onClick={() => setShowTryNow(true)}
+          onClick={handleTryNow}
           className="neon-btn mt-6 bg-gradient-to-r from-yellow-400 to-amber-500 text-black px-6 py-3 rounded-full text-lg font-bold"
         >
           Try Now

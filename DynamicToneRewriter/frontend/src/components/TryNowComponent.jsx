@@ -4,6 +4,7 @@ import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
 import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+import { useAuth } from "../AuthContext";
 
 const TONE_REWRITER_SPACE = "KavyaBansal/ToneRewriter";
 
@@ -54,6 +55,7 @@ function VisualizerBall({ onBallClick, animationState }) {
 
 export default function ToneRewriterApp({ onClose }) {
   useBodyScrollLock();
+  const { greetingName } = useAuth();
 
   // State for recording and processing
   const [isRecording, setIsRecording] = useState(false);
@@ -454,7 +456,7 @@ export default function ToneRewriterApp({ onClose }) {
       {!showResults && !isProcessing && !showPopup && (
         <div className="absolute left-10 top-1/2 transform -translate-y-1/2 h-[70vh] flex flex-col justify-center">
           <p className="text-white text-5xl font-extrabold tracking-widest animate-pulse mb-6">
-            Hello there!
+            Hello {greetingName}!
           </p>
           <p className="text-white text-2xl font-medium tracking-wide">
             Click the yellow ball to get started

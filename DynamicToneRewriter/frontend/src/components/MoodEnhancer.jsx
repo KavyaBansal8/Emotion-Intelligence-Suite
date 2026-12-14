@@ -6,6 +6,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import EnhancerModel from "./EnhancerModel"; // Import the EnhancerModel component
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
+import { useAuth } from "../AuthContext";
 
 const Model = ({ isHovered, isClicked }) => {
   const { scene } = useGLTF("/hug_sculpture_photoscan.glb");
@@ -26,6 +27,7 @@ const Model = ({ isHovered, isClicked }) => {
 };
 
 const MoodEnhancer = () => {
+  const { tryUseFeature, openAuthModal } = useAuth();
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -33,6 +35,14 @@ const MoodEnhancer = () => {
 
   const handleCloseFullScreen = () => {
     setIsFullScreen(false);
+  };
+
+  const handleOpenEnhancer = () => {
+    if (!tryUseFeature()) {
+      openAuthModal();
+      return;
+    }
+    setIsFullScreen(true);
   };
 
   return (
@@ -76,7 +86,7 @@ const MoodEnhancer = () => {
           </h2>
           <p className="text-lg text-slate-200/90">I've got you!</p>
           <button
-            onClick={() => setIsFullScreen(true)}
+            onClick={handleOpenEnhancer}
             className="neon-btn bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-full text-lg font-bold"
           >
             I've got you!!

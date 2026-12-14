@@ -1,15 +1,19 @@
 import React, { Suspense, useState } from "react";
-// import { useAuth } from "../AuthContext";
+import { useAuth } from "../AuthContext";
 import { motion, AnimatePresence } from "framer-motion";
 import FaceModel from "../components/FaceModel";
 import ClassifierModel from "../components/ClassifierModel";
 import SectionAura from "./SectionAura";
 
 const ToneClassifier = () => {
-  // const { openAuthModal } = useAuth();
+  const { tryUseFeature, openAuthModal } = useAuth();
   const [showClassifier, setShowClassifier] = useState(false);
 
   const handleButtonClick = () => {
+    if (!tryUseFeature()) {
+      openAuthModal();
+      return;
+    }
     setShowClassifier(true);
   };
 

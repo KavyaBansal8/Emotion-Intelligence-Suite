@@ -3,6 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+import { useAuth } from "../AuthContext";
 import {
   analyzeEmotionAudio,
   audioBlobToWav,
@@ -174,6 +175,7 @@ function VisualizerBall({ onBallClick, isActive }) {
 // Main Component
 export default function ClassifierModel({ onClose }) {
   useBodyScrollLock();
+  const { greetingName } = useAuth();
 
   // State management
   const [showChoiceModal, setShowChoiceModal] = useState(false);
@@ -409,7 +411,7 @@ export default function ClassifierModel({ onClose }) {
       {/* Left Text */}
       <div className="absolute left-10 top-1/2 transform -translate-y-1/2 h-[70vh] flex flex-col justify-center">
         <p className="text-white text-5xl font-extrabold tracking-widest animate-pulse mb-6">
-          Hello Kavya!
+          Hello {greetingName}!
         </p>
         <p className="text-white text-4xl font-extrabold tracking-widest animate-pulse">
           How are you?

@@ -4,6 +4,7 @@ import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
 import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
+import { useAuth } from "../AuthContext";
 
 const MOOD_ENHANCER_SPACE = "KavyaBansal/MoodEnhancer";
 
@@ -43,6 +44,7 @@ function VisualizerBall({ onBallClick, isProcessing }) {
 
 export default function EnhancerModel({ onClose }) {
   useBodyScrollLock();
+  const { greetingName } = useAuth();
 
   const [showText, setShowText] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -326,7 +328,7 @@ export default function EnhancerModel({ onClose }) {
       {/* Left Text */}
       <div className="absolute left-10 top-1/2 transform -translate-y-1/2 h-[70vh] flex flex-col justify-center">
         <p className="text-white text-5xl font-extrabold tracking-widest animate-pulse mb-6">
-          Hello Kavya!
+          Hello {greetingName}!
         </p>
         <p className="text-white text-4xl font-extrabold tracking-widest animate-pulse">
           How are you?
