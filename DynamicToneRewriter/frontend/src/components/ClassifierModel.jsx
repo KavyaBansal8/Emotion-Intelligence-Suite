@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 import {
   analyzeEmotionAudio,
+  audioBlobToWav,
   warmupEmotionClassifier,
 } from "../services/emotionClassifier";
 
@@ -283,9 +284,14 @@ export default function ClassifierModel({ onClose }) {
         setIsRecording(false);
         
         try {
-          const audioBlob = new Blob(audioChunksRef.current, {
+          let audioBlob = new Blob(audioChunksRef.current, {
             type: mediaRecorderRef.current?.mimeType || "audio/webm",
           });
+          try {
+            audioBlob = await audioBlobToWav(audioBlob);
+          } catch (conversionError) {
+            console.warn("Could not convert recording to WAV, sending original:", conversionError);
+          }
           const analysisText =
             (await analyzeEmotionAudio(audioBlob, "/analyze_audio")) ||
             "No analysis results available.";
