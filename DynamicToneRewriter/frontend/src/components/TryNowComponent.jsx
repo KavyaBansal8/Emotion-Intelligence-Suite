@@ -380,7 +380,7 @@ export default function ToneRewriterApp({ onClose }) {
   `;
 
   return (
-    <div className="w-screen h-screen flex items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
+    <div className="h-full w-full flex items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
       <style>{scrollbarStyles}</style>
       
       {/* Close button */}

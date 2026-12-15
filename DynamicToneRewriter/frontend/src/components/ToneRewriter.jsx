@@ -6,6 +6,7 @@ import TryNowComponent from "./TryNowComponent"; // New component to open in ful
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
 import { useAuth } from "../AuthContext";
+import ModalPortal from "./ModalPortal";
 
 const Model = () => {
   const { scene } = useGLTF("/smile.glb"); // Replace with your actual model path
@@ -40,13 +41,18 @@ const ToneRewriter = () => {
       <AnimatePresence>
         {showTryNow && (
           <motion.div
-            className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-40"
+            key="try-now-overlay"
+            className="w-full h-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <TryNowComponent onClose={() => setShowTryNow(false)} />
+            <ModalPortal>
+              <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60">
+                <TryNowComponent onClose={() => setShowTryNow(false)} />
+              </div>
+            </ModalPortal>
           </motion.div>
         )}
       </AnimatePresence>

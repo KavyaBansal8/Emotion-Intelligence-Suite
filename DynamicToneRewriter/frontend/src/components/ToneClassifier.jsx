@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import FaceModel from "../components/FaceModel";
 import ClassifierModel from "../components/ClassifierModel";
 import SectionAura from "./SectionAura";
+import ModalPortal from "./ModalPortal";
 
 const ToneClassifier = () => {
   const { tryUseFeature, openAuthModal } = useAuth();
@@ -74,7 +75,11 @@ const ToneClassifier = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <ClassifierModel onClose={handleCloseClassifier} />
+            <ModalPortal>
+              <div className="fixed inset-0 z-40">
+                <ClassifierModel onClose={handleCloseClassifier} />
+              </div>
+            </ModalPortal>
           </motion.div>
         )}
       </AnimatePresence>

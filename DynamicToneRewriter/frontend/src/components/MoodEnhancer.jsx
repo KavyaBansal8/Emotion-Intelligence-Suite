@@ -7,6 +7,7 @@ import EnhancerModel from "./EnhancerModel"; // Import the EnhancerModel compone
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
 import { useAuth } from "../AuthContext";
+import ModalPortal from "./ModalPortal";
 
 const Model = ({ isHovered, isClicked }) => {
   const { scene } = useGLTF("/hug_sculpture_photoscan.glb");
@@ -98,13 +99,18 @@ const MoodEnhancer = () => {
       <AnimatePresence>
         {isFullScreen && (
           <motion.div
+            key="enhancer-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="fixed top-0 left-0 w-screen h-screen bg-black flex items-center justify-center z-40"
+            className="w-full h-full"
           >
-            <EnhancerModel onClose={handleCloseFullScreen} />
+            <ModalPortal>
+              <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/80">
+                <EnhancerModel onClose={handleCloseFullScreen} />
+              </div>
+            </ModalPortal>
           </motion.div>
         )}
       </AnimatePresence>

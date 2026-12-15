@@ -463,7 +463,7 @@ export default function GrammarModel({ onClose }) {
   `;
 
   return (
-    <div className="w-screen h-screen mt-10 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
+    <div className="h-full w-full flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-md relative">
       <style>{scrollbarStyles}</style>
       
       {/* Header */}

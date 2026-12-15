@@ -7,6 +7,7 @@ import GrammarModel from "./GrammarModel"; // Import the separate GrammarModel c
 import useInView from "../hooks/useInView";
 import SectionAura from "./SectionAura";
 import { useAuth } from "../AuthContext";
+import ModalPortal from "./ModalPortal";
 
 const Model = () => {
   const { scene } = useGLTF("/voxel_alphabet.glb");
@@ -133,7 +134,11 @@ const GrammarCheck = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <GrammarModel onClose={handleCloseGrammarModel} />
+            <ModalPortal>
+              <div className="fixed inset-0 z-40">
+                <GrammarModel onClose={handleCloseGrammarModel} />
+              </div>
+            </ModalPortal>
           </motion.div>
         )}
       </AnimatePresence>
