@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../AuthContext";
-import { signUpWithEmail, signInWithEmail } from "../Firebase";
+import { signUpWithEmail, signInWithEmail, signInWithGoogle } from "../Firebase";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
 const AuthModal = () => {
@@ -40,6 +40,20 @@ const AuthModal = () => {
       closeAuthModal();
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setError("");
+    setIsSubmitting(true);
+    try {
+      await signInWithGoogle();
+      resetForm();
+      closeAuthModal();
+    } catch (err) {
+      setError(err.message || "Google sign-in failed. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -91,6 +105,21 @@ const AuthModal = () => {
             {isSubmitting ? "Please wait..." : isLogin ? "Login" : "Sign Up"}
           </button>
         </form>
+
+        <div className="my-4 flex items-center gap-3 text-xs text-white/40">
+          <span className="h-px flex-1 bg-white/10" />
+          or
+          <span className="h-px flex-1 bg-white/10" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          disabled={isSubmitting}
+          className="neon-btn w-full rounded-lg border border-white/15 bg-white/10 p-2.5 font-medium text-white transition hover:bg-white/15 disabled:opacity-60"
+        >
+          {isSubmitting ? "Please wait..." : "Continue with Google"}
+        </button>
 
         <p
           className="mt-4 cursor-pointer text-center text-sm text-white/60 transition hover:text-white"
