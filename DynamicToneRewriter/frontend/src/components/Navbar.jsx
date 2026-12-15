@@ -7,6 +7,7 @@ const tabThemes = {
   "tone-rewriter": "bg-yellow-500",
   "mood-enhancer": "bg-cyan-500",
   "grammar-check": "bg-purple-500",
+  "about": "bg-sky-500",
   "footer": "bg-blue-900"
 };
 
@@ -15,6 +16,7 @@ const tabAccentColors = {
   "tone-rewriter": "#eab308",
   "mood-enhancer": "#06b6d4",
   "grammar-check": "#a855f7",
+  "about": "#38bdf8",
   "footer": "#2563eb"
 };
 
@@ -23,6 +25,7 @@ const tabLabels = {
   "tone-rewriter": "Tone Rewriter",
   "mood-enhancer": "Mood Enhancer",
   "grammar-check": "Grammar Check",
+  "about": "About",
   footer: "Info"
 };
 

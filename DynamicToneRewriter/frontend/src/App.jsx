@@ -7,6 +7,7 @@ import ToneClassifier from "./components/ToneClassifier";
 import ToneRewriter from "./components/ToneRewriter";
 import MoodEnhancer from "./components/MoodEnhancer";
 import GrammarCheck from "./components/Grammarcheck";
+import About from "./components/About";
 import Footer from "./components/Footer";
 import Bubble from "./components/Bubble";
 import CinematicBackground from "./components/CinematicBackground";
@@ -23,6 +24,7 @@ const App = () => {
       <ToneRewriter />
       <MoodEnhancer />
       <GrammarCheck />
+      <About />
       <Footer />
     </AuthProvider>
   );
