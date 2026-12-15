@@ -2,7 +2,8 @@ import React, { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
+import { predictSpaceFileParams, warmupSpace } from "../services/gradioHttp";
+import { audioBlobToWav } from "../services/audioUtils";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 import { useAuth } from "../AuthContext";
 
@@ -91,7 +92,7 @@ export default function ToneRewriterApp({ onClose }) {
   const responseAudioRef = useRef(null);
 
   useEffect(() => {
-    warmupGradioSpace(TONE_REWRITER_SPACE);
+    warmupSpace(TONE_REWRITER_SPACE);
   }, []);
 
   // Setup audio recording
@@ -271,19 +272,22 @@ export default function ToneRewriterApp({ onClose }) {
         console.log("Note: File is not in WAV format. Processing as-is.");
       }
       
-      const result = await predictGradio(TONE_REWRITER_SPACE, "/process_audio_wrapper", {
-        audio_path: processableBlob,
-        style: selectedStyle,
-      });
+      const wavBlob = await audioBlobToWav(processableBlob);
+      const result = await predictSpaceFileParams(
+        TONE_REWRITER_SPACE,
+        "/process_audio_wrapper",
+        wavBlob,
+        [selectedStyle]
+      );
       
       // Extract results
-      setTranscription(result.data[0]);
-      setDetectedEmotion(result.data[1]);
-      setGeneratedResponse(result.data[2]);
+      setTranscription(result[0]);
+      setDetectedEmotion(result[1]);
+      setGeneratedResponse(result[2]);
       
       // Handle audio response if available
-      if (result.data[3]) {
-        const processedAudioUrl = await processAudioFromAPI(result.data[3]);
+      if (result[3]) {
+        const processedAudioUrl = await processAudioFromAPI(result[3]);
         setResponseAudio(processedAudioUrl);
       }
       

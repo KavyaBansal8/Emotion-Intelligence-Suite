@@ -114,3 +114,29 @@ export async function predictSpaceFile(space, endpoint, blob, filename = "audio.
 export async function predictSpaceText(space, endpoint, text) {
   return callSpaceApi(space, endpoint, [text]);
 }
+
+export async function predictSpaceFileParams(
+  space,
+  endpoint,
+  blob,
+  extraData = [],
+  filename = "audio.wav",
+  mimeType = "audio/wav"
+) {
+  const path = await uploadSpaceFile(space, blob, filename, mimeType);
+  const fileData = {
+    path,
+    orig_name: filename,
+    mime_type: mimeType,
+    meta: { _type: "gradio.FileData" },
+  };
+  return callSpaceApi(space, endpoint, [fileData, ...extraData]);
+}
+
+export async function warmupSpace(space, endpoint = "/warmup") {
+  try {
+    await callSpaceApi(space, endpoint, []);
+  } catch (error) {
+    console.warn(`Gradio warmup skipped for ${space}:`, error?.message || error);
+  }
+}

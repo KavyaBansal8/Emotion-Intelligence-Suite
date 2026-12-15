@@ -2,7 +2,8 @@ import React, { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion, AnimatePresence } from "framer-motion";
-import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
+import { predictSpaceFile, predictSpaceText, warmupSpace } from "../services/gradioHttp";
+import { audioBlobToWav } from "../services/audioUtils";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 import { useAuth } from "../AuthContext";
 
@@ -103,7 +104,7 @@ export default function EnhancerModel({ onClose }) {
   }, []);
 
   useEffect(() => {
-    warmupGradioSpace(MOOD_ENHANCER_SPACE);
+    warmupSpace(MOOD_ENHANCER_SPACE);
   }, []);
 
   // Audio event handlers - new functions to handle audio playback
@@ -167,17 +168,15 @@ export default function EnhancerModel({ onClose }) {
     try {
       setStatusText("Processing your text...");
       setIsProcessing(true);
-      const result = await predictGradio(MOOD_ENHANCER_SPACE, "/text_interface", {
-        text: text
-      });
+      const result = await predictSpaceText(MOOD_ENHANCER_SPACE, "/text_interface", text);
       
       // Process the audio to get a playable URL
-      const audioUrl = await processAudioFromAPI(result.data[3]);
+      const audioUrl = await processAudioFromAPI(result[3]);
       
       setResponseData({
-        detectedMood: result.data[0],
-        moodScore: result.data[1],
-        response: result.data[2],
+        detectedMood: result[0],
+        moodScore: result[1],
+        response: result[2],
         audioResponse: audioUrl // Use the processed audio URL
       });
       
@@ -196,19 +195,24 @@ export default function EnhancerModel({ onClose }) {
     try {
       setStatusText("Processing your audio...");
       setIsProcessing(true);
-      const result = await predictGradio(MOOD_ENHANCER_SPACE, "/audio_interface", {
-        audio: audioBlob
-      });
+      const wavBlob = await audioBlobToWav(audioBlob);
+      const result = await predictSpaceFile(
+        MOOD_ENHANCER_SPACE,
+        "/audio_interface",
+        wavBlob,
+        "audio.wav",
+        "audio/wav"
+      );
       
-      setTranscribedText(result.data[0]);
+      setTranscribedText(result[0]);
       
       // Process the audio to get a playable URL
-      const audioUrl = await processAudioFromAPI(result.data[4]);
+      const audioUrl = await processAudioFromAPI(result[4]);
       
       setResponseData({
-        detectedMood: result.data[1],
-        moodScore: result.data[2],
-        response: result.data[3],
+        detectedMood: result[1],
+        moodScore: result[2],
+        response: result[3],
         audioResponse: audioUrl // Use the processed audio URL
       });
       

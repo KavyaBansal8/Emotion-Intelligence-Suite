@@ -2,8 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { warmupGradioSpace } from "../services/gradioClient";
-import { predictSpaceFile, predictSpaceText } from "../services/gradioHttp";
+import { predictSpaceFile, predictSpaceText, warmupSpace } from "../services/gradioHttp";
 import { audioBlobToWav } from "../services/audioUtils";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
@@ -209,7 +208,7 @@ export default function GrammarModel({ onClose }) {
   const fileInputRef = useRef(null);
 
   useEffect(() => {
-    warmupGradioSpace(GRAMMAR_SPACE);
+    warmupSpace(GRAMMAR_SPACE);
   }, []);
 
   // Audio event handlers
