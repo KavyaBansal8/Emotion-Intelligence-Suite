@@ -306,7 +306,7 @@ export default function EnhancerModel({ onClose }) {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-20 right-5 bg-cyan-500 hover:bg-cyan-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
+        className="absolute top-4 right-5 bg-cyan-500 hover:bg-cyan-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
       >
         ✕
       </button>

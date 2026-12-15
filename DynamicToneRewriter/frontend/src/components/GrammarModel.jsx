@@ -2,7 +2,9 @@ import React, { useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { motion } from "framer-motion";
-import { predictGradio, warmupGradioSpace } from "../services/gradioClient";
+import { warmupGradioSpace } from "../services/gradioClient";
+import { predictSpaceFile, predictSpaceText } from "../services/gradioHttp";
+import { audioBlobToWav } from "../services/audioUtils";
 import useBodyScrollLock from "../hooks/useBodyScrollLock";
 
 const GRAMMAR_SPACE = "KavyaBansal/GrammarCheck";
@@ -292,13 +294,11 @@ export default function GrammarModel({ onClose }) {
     setIsOutputActive(true);
     
     try {
-      const result = await predictGradio(GRAMMAR_SPACE, "/process_text_input", {
-        text: text,
-      });
-      
-      // Extract the corrected text and audio from the result
-      const corrected = result.data[0];
-      const audio = result.data[1];
+      const [corrected, audio] = await predictSpaceText(
+        GRAMMAR_SPACE,
+        "/process_text_input",
+        text
+      );
       
       // Process the audio to get a playable URL
       const audioUrl = await processAudioFromAPI(audio);
@@ -308,7 +308,7 @@ export default function GrammarModel({ onClose }) {
       setShowResults(true);
     } catch (err) {
       console.error("Error processing text:", err);
-      setCorrectedText("Error processing text. Please try again.");
+      setCorrectedText(`Error processing text: ${err?.message || err}`);
       setShowResults(true);
     } finally {
       setIsProcessing(false);
@@ -332,14 +332,14 @@ export default function GrammarModel({ onClose }) {
     setTranscribedText(null);
 
     try {
-      const result = await predictGradio(GRAMMAR_SPACE, "/process_audio_input", {
-        audio_file: file,
-      });
-      
-      // Extract the transcription, corrected text, and audio from the result
-      const transcription = result.data[0];
-      const corrected = result.data[1];
-      const audio = result.data[2];
+      const wavBlob = await audioBlobToWav(file);
+      const [transcription, corrected, audio] = await predictSpaceFile(
+        GRAMMAR_SPACE,
+        "/process_audio_input",
+        wavBlob,
+        "audio.wav",
+        "audio/wav"
+      );
       
       // Process the audio to get a playable URL
       const audioUrl = await processAudioFromAPI(audio);
@@ -353,7 +353,7 @@ export default function GrammarModel({ onClose }) {
       setIsOutputActive(true);
     } catch (err) {
       console.error("Error processing audio:", err);
-      setCorrectedText("Error processing audio. Please try again.");
+      setCorrectedText(`Error processing audio: ${err?.message || err}`);
       setShowResults(true);
     } finally {
       setIsProcessing(false);
@@ -394,14 +394,14 @@ export default function GrammarModel({ onClose }) {
           const audioBlob = new Blob(audioChunksRef.current, {
             type: mediaRecorderRef.current?.mimeType || "audio/webm",
           });
-          const result = await predictGradio(GRAMMAR_SPACE, "/process_audio_input", {
-            audio_file: audioBlob,
-          });
-          
-          // Extract the transcription, corrected text, and audio from the result
-          const transcription = result.data[0];
-          const corrected = result.data[1];
-          const audio = result.data[2];
+          const wavBlob = await audioBlobToWav(audioBlob);
+          const [transcription, corrected, audio] = await predictSpaceFile(
+            GRAMMAR_SPACE,
+            "/process_audio_input",
+            wavBlob,
+            "recording.wav",
+            "audio/wav"
+          );
           
           // Process the audio to get a playable URL
           const audioUrl = await processAudioFromAPI(audio);
@@ -415,7 +415,7 @@ export default function GrammarModel({ onClose }) {
           setIsOutputActive(true);
         } catch (err) {
           console.error("Error processing recording:", err);
-          setCorrectedText("Error processing your speech. Please try again.");
+          setCorrectedText(`Error processing your speech: ${err?.message || err}`);
           setShowResults(true);
         } finally {
           setIsProcessing(false);
@@ -491,7 +491,7 @@ export default function GrammarModel({ onClose }) {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-10 right-10 bg-purple-500 hover:bg-purple-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
+        className="neon-btn absolute top-4 right-10 bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white px-3 py-2 rounded-full transition z-10"
       >
         ✕
       </button>

@@ -49,7 +49,7 @@ const ToneRewriter = () => {
             transition={{ duration: 0.4 }}
           >
             <ModalPortal>
-              <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60">
+              <div className="fixed inset-x-0 bottom-0 top-16 z-40 flex items-center justify-center bg-black/60">
                 <TryNowComponent onClose={() => setShowTryNow(false)} />
               </div>
             </ModalPortal>

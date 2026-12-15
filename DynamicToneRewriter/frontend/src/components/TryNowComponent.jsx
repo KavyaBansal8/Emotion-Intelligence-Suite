@@ -386,13 +386,13 @@ export default function ToneRewriterApp({ onClose }) {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-20 right-5 bg-yellow-500 hover:bg-yellow-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
+        className="absolute top-4 right-5 bg-yellow-500 hover:bg-yellow-700 text-white px-3 py-2 rounded-full shadow-md transition z-10"
       >
         ✕
       </button>
 
       {/* Style selector */}
-      <div className="absolute top-20 left-5 z-10">
+      <div className="absolute top-4 left-5 z-10">
         <label className="text-white font-medium mb-2 block">Response Style:</label>
         <select 
           value={selectedStyle}

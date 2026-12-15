@@ -394,7 +394,7 @@ export default function ClassifierModel({ onClose }) {
       {/* Close button */}
       <button
         onClick={onClose}
-        className="neon-btn absolute top-20 right-5 bg-red-500/80 hover:bg-red-600 text-white px-3 py-2 rounded-full border border-red-300/30 transition z-10"
+        className="neon-btn absolute top-4 right-5 bg-red-500/80 hover:bg-red-600 text-white px-3 py-2 rounded-full border border-red-300/30 transition z-10"
       >
         ✕
       </button>
