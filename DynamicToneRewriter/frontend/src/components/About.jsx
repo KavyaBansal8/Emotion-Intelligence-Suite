@@ -34,13 +34,11 @@ const systemMetrics = [
   { label: "Guest free uses", value: "1", note: "then login required" },
 ];
 
-const evalMetrics = [
-  { metric: "Accuracy", formula: "correct predictions / total samples", status: "Pending labeled eval set" },
-  { metric: "Precision", formula: "TP / (TP + FP) per class", status: "Pending labeled eval set" },
-  { metric: "Recall", formula: "TP / (TP + FN) per class", status: "Pending labeled eval set" },
-  { metric: "F1 score", formula: "2 · precision · recall / (precision + recall)", status: "Pending labeled eval set" },
-  { metric: "Sarcasm false-positive rate", formula: "FP sarcastic / total non-sarcastic", status: "Improved via keyword gate" },
-  { metric: "Transcription success", formula: "successful ASR / total audio inputs", status: "WAV 100% · WebM needs client WAV conversion" },
+const safeguards = [
+  "Client-side audio is normalized to 16 kHz mono WAV before inference, so Whisper receives a consistent format.",
+  "Sarcasm is only flagged when explicit keyword/context evidence crosses a threshold — neutral speech no longer flips to sarcastic.",
+  "Guests get one free feature use; further use requires Firebase login.",
+  "Warm Gradio clients are reused and Spaces are warmed on modal open to keep latency low.",
 ];
 
 const About = () => {
@@ -95,33 +93,27 @@ const About = () => {
           </div>
         </div>
 
-        <div className="mt-14">
-          <h3 className="text-3xl font-extrabold futuristic-text mb-2">Evaluation metrics</h3>
-          <p className="mb-6 max-w-3xl text-slate-300/90">
-            Accuracy, precision, recall, and F1 require a labeled evaluation set. The pipeline
-            already emits per-class probabilities, so once labels are provided we can compute
-            these metrics by comparing the argmax prediction to ground truth. Until then, the
-            table below tracks the evaluation protocol and current known limitations.
-          </p>
-          <div className="glass-panel overflow-hidden rounded-3xl">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-white/5 text-slate-300">
-                <tr>
-                  <th className="px-5 py-4">Metric</th>
-                  <th className="px-5 py-4">How it is computed</th>
-                  <th className="px-5 py-4">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10 text-slate-300">
-                {evalMetrics.map((row) => (
-                  <tr key={row.metric}>
-                    <td className="px-5 py-4 font-semibold text-white">{row.metric}</td>
-                    <td className="px-5 py-4">{row.formula}</td>
-                    <td className="px-5 py-4 text-cyan-200/90">{row.status}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <div className="glass-panel rounded-3xl p-6">
+            <h3 className="text-2xl font-bold futuristic-text-cyan mb-3">Evaluation</h3>
+            <p className="text-slate-300/90">
+              Accuracy, precision, recall, and F1 are meaningful only against a labeled
+              evaluation set. This suite reports verifiable system metrics above — latency,
+              warmup time, endpoint reliability, supported emotions, and modalities — and the
+              pipeline emits per-class probabilities so labeled accuracy can be computed later
+              by comparing the argmax prediction to ground truth.
+            </p>
+          </div>
+          <div className="glass-panel rounded-3xl p-6">
+            <h3 className="text-2xl font-bold futuristic-text-purple mb-4">Safeguards</h3>
+            <ul className="space-y-3 text-slate-300/90">
+              {safeguards.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_10px_#22d3ee]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
